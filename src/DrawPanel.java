@@ -5,6 +5,8 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 // This panel represents the animated part of the view with the car images.
 
@@ -15,15 +17,9 @@ public class DrawPanel extends JPanel implements SimulationListener {
     }
 
 
-    ArrayList<BufferedImage> images = new ArrayList<>();
-    // To keep track of a single car's position
-    ArrayList<Point> points= new ArrayList<>();
+    private final Map<String, BufferedImage> images = new HashMap<>();
 
-    // TODO: Make this general for all cars
-    void moveit(int index, int x, int y) {
-        points.get(index).x = x;
-        points.get(index).y = y;
-    }
+    private List<Car> cars = new ArrayList<>();
 
     // Initializes the panel and reads the images
     public DrawPanel(int x, int y) {
@@ -35,10 +31,8 @@ public class DrawPanel extends JPanel implements SimulationListener {
             // You can remove the "pics" part if running outside of IntelliJ and
             // everything is in the same folder.
             // volvoImage = ImageIO.read(new File("Volvo240.jpg"));
-            images.add(ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg")));
-            points.add(new Point());
-            images.add(ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Saab95.jpg")));
-            points.add(new Point());
+            images.put("Volvo240", ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Volvo240.jpg")));
+            images.put("Saab95", ImageIO.read(DrawPanel.class.getResourceAsStream("pics/Saab95.jpg")));
         } catch (IOException ex)
         {
             ex.printStackTrace();
@@ -50,22 +44,17 @@ public class DrawPanel extends JPanel implements SimulationListener {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        for (int i = 0; i < images.size(); i++) {
-            g.drawImage(images.get(i), points.get(i).x, points.get(i).y, null); // see javadoc for more info on the parameters
+        for (Car car : cars) {
+            BufferedImage image = images.get(car.getModelName());
+            int x = (int) Math.round(car.getX());
+            int y = (int) Math.round(car.getY());
+            g.drawImage(image, x, y, null);
         }
     }
 
     @Override
     public void modelChanged() {
-        List<Car> cars = simulation.getCars();
-
-        for (int i = 0; i < cars.size(); i++) {
-            Car car = cars.get(i);
-            int x = (int) Math.round(car.getX());
-            int y = (int) Math.round(car.getY());
-            moveit(i, x, y);
-        }
-
+        cars = simulation.getCars();
         // repaint() calls the paintComponent method of the panel
         repaint();
     }

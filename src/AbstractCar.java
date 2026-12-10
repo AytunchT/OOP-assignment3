@@ -78,7 +78,6 @@ public abstract class AbstractCar implements Car {
         setSpeed(currentSpeed - speedFactor() * amount);
     }
 
-    // TODO fix this method according to assignment pm
     public void gas(double amount) {
         if (amount < 0 || amount > 1) {
             throw new IllegalArgumentException("only accepts values in the interval [0,1]");
@@ -90,7 +89,6 @@ public abstract class AbstractCar implements Car {
         }
     }
 
-    // TODO fix this method according to assignment pm
     public void brake(double amount) {
         if (amount < 0 || amount > 1) {
             throw new IllegalArgumentException("only accepts values in the interval [0,1]");

@@ -112,6 +112,5 @@ public class CarTest {
         testTurnRight();
         testTurnLeft();
         moveTest();
-        //TODO: add and run more tests
     }
 }

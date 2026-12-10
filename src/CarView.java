@@ -10,7 +10,6 @@ import java.awt.event.ActionListener;
  * It initializes with being center on the screen and attaching its controller in its state.
  * It communicates with the Controller by calling its methods when an action fires in
  * its components.
- * TODO: Write more actionListeners and wire the rest of the buttons
  **/
 
 public class CarView extends JFrame {
@@ -33,8 +32,11 @@ public class CarView extends JFrame {
     JButton brakeButton = new JButton("Brake");
     JButton leftButton = new JButton("← Turn left ←");
     JButton rightButton = new JButton("→ Turn right →");
-    JButton turboOnButton = new JButton("Saab Turbo on");
-    JButton turboOffButton = new JButton("Saab Turbo off");
+    JButton turboOnButton = new JButton("Turbo on");
+    JButton turboOffButton = new JButton("Turbo off");
+
+    JButton addCarButton = new JButton("Add car");
+    JButton removeCarButton = new JButton("Remove car");
 
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
@@ -73,11 +75,14 @@ public class CarView extends JFrame {
         controlPanel.setLayout(new GridLayout(2,4));
 
         controlPanel.add(gasButton, 0);
-        controlPanel.add(turboOnButton, 1);
-        controlPanel.add(brakeButton, 2);
+        controlPanel.add(brakeButton, 1);
+        controlPanel.add(turboOnButton, 2);
         controlPanel.add(turboOffButton, 3);
-        controlPanel.add(leftButton, 4);
-        controlPanel.add(rightButton, 5);
+        controlPanel.add(addCarButton, 4);
+        controlPanel.add(removeCarButton, 5);
+        controlPanel.add(leftButton, 6);
+        controlPanel.add(rightButton, 7);
+
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -126,8 +131,18 @@ public class CarView extends JFrame {
         turboOffButton.addActionListener(e -> {
             carC.turboOff();
         });
+
+        addCarButton.addActionListener(e -> {
+            carC.addCar();
+        });
+
+        removeCarButton.addActionListener(e -> {
+            carC.removeCar();
+        });
         // Make the panel layout more compact
         this.pack();
+
+
 
         // Get the screen resolution
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();

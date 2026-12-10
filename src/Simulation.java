@@ -4,6 +4,7 @@ import java.util.List;
 public class Simulation {
     private static final int carWidth = 100;
     private static final int carHeight = 60;
+    private static final int MAX_CARS = 10;
     private final ArrayList<Car> cars = new ArrayList<>();
     private final Bounds bounds;
 
@@ -81,9 +82,12 @@ public class Simulation {
         }
     }
 
-    public void addCar(Car car){
-        cars.add(car);
+    public void addCar(Car car) {
+        if (cars.size() < MAX_CARS) {
+            cars.add(car);
+        }
     }
+
     public void removeCar(){
         if (!cars.isEmpty()){
             cars.remove(cars.size() - 1);

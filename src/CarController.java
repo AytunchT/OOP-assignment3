@@ -19,19 +19,25 @@ public class CarController {
     CarView frame;
 
     Simulation simulation;
+    CarFactory factory;
 
     public void startTimer() {
         this.timer.start();
     }
 
     /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images. TODO Change this method to your needs.
+     * view to update its images.
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             simulation.step();
         }
 
+    }
+
+    void addCar() {
+        int n = simulation.getCars().size();
+        simulation.addCar(factory.createRandomCar(50 + n * 70, 50));
     }
 
     void gas(int amount) { simulation.gas(amount / 100.0); }
@@ -44,4 +50,5 @@ public class CarController {
     void turboOff() {
         simulation.turboOff();
             }
+    void removeCar() { simulation.removeCar(); }
 }
