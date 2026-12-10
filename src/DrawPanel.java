@@ -4,11 +4,17 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.util.ArrayList;
+import java.util.List;
 
 // This panel represents the animated part of the view with the car images.
 
-public class DrawPanel extends JPanel {
-    // Just a single image, TODO: Generalize
+public class DrawPanel extends JPanel implements SimulationListener {
+    private Simulation simulation;
+    public void setSimulation(Simulation simulation){
+        this.simulation = simulation;
+    }
+
+
     ArrayList<BufferedImage> images = new ArrayList<>();
     // To keep track of a single car's position
     ArrayList<Point> points= new ArrayList<>();
@@ -47,5 +53,20 @@ public class DrawPanel extends JPanel {
         for (int i = 0; i < images.size(); i++) {
             g.drawImage(images.get(i), points.get(i).x, points.get(i).y, null); // see javadoc for more info on the parameters
         }
+    }
+
+    @Override
+    public void modelChanged() {
+        List<Car> cars = simulation.getCars();
+
+        for (int i = 0; i < cars.size(); i++) {
+            Car car = cars.get(i);
+            int x = (int) Math.round(car.getX());
+            int y = (int) Math.round(car.getY());
+            moveit(i, x, y);
+        }
+
+        // repaint() calls the paintComponent method of the panel
+        repaint();
     }
 }

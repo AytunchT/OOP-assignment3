@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public abstract class cars implements Movable {
+public abstract class AbstractCar implements Car {
     private final int nrDoors;
     private final double enginePower;
     private double currentSpeed;
@@ -11,7 +11,7 @@ public abstract class cars implements Movable {
     private double y;
     private int direction; // 0 = north, 1 = east, 2 = south, 3 = west
 
-    protected cars(int nrDoors, Color color, double enginePower, String modelName, double x, double y) {
+    protected AbstractCar(int nrDoors, Color color, double enginePower, String modelName, double x, double y) {
         this.nrDoors = nrDoors;
         this.color = color;
         this.enginePower = enginePower;
@@ -29,6 +29,8 @@ public abstract class cars implements Movable {
     public double getEnginePower() {
         return enginePower;
     }
+
+    public String getModelName() { return modelName; }
 
     public double getCurrentSpeed() {
         return currentSpeed;

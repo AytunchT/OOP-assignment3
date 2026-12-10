@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public class Volvo240 extends cars {
+public class Volvo240 extends AbstractCar {
     private static final double trimFactor = 1.25;
 
     public Volvo240(double x, double y) {

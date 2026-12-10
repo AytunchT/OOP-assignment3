@@ -1,7 +1,6 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -18,8 +17,8 @@ public class CarController {
 
     // The frame that represents this instance View of the MVC pattern
     CarView frame;
-    // TODO A list of cars, modify if needed
-    ArrayList<cars> cars = new ArrayList<>(); //Car
+
+    Simulation simulation;
 
     public void startTimer() {
         this.timer.start();
@@ -30,77 +29,19 @@ public class CarController {
      */
     private class TimerListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-
-            for (int i = 0; i < cars.size(); i++) {
-                cars car = cars.get(i);
-                car.move();
-                int x = (int) Math.round(car.getX());
-                int y = (int) Math.round(car.getY());
-                int borderX =frame.drawPanel.getWidth() - frame.drawPanel.images.get(i).getWidth();
-                int borderY = frame.drawPanel.getHeight() - frame.drawPanel.images.get(i).getHeight();
-                if ((x > borderX && car.getDirection() == 1) || (y > borderY && car.getDirection() == 0) || (x < 0 && car.getDirection() == 3) || (y < 0 && car.getDirection() == 2)){
-                    car.stopEngine();
-                    car.turnLeft();
-                    car.turnLeft();
-                    car.startEngine();
-                }
-
-
-                frame.drawPanel.moveit(i, x, y);
-                // repaint() calls the paintComponent method of the panel
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
-            }
-
+            simulation.step();
         }
+
     }
 
-    void gas(int amount) {
-        double gas = ((double) amount) / 100;
-        for (cars car : cars) {
-            car.gas(gas);
-        }
-    }
-    void brake(int amount) {
-        double brake = ((double) amount) / 100;
-        for (cars car : cars) {
-            car.brake(brake);
-        }
-    }
-    void turnRight() {
-        for (cars car : cars) {
-            car.turnRight();
-        }
-    }
-    void turnLeft() {
-        for (cars car : cars) {
-            car.turnLeft();
-        }
-    }
-    void startEngine() {
-        for (cars car : cars) {
-            car.startEngine();
-        }
-    }
-    void stopEngine() {
-        for (cars car : cars) {
-            car.stopEngine();
-        }
-    }
-
-    void turboOn() {
-        for (cars car : cars) {
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOn();
-            }
-        }
-    }
-
+    void gas(int amount) { simulation.gas(amount / 100.0); }
+    void brake(int amount) { simulation.brake(amount / 100.0); }
+    void turnRight() { simulation.turnRight(); }
+    void turnLeft() { simulation.turnLeft(); }
+    void startEngine() { simulation.startEngine(); }
+    void stopEngine() { simulation.stopEngine(); }
+    void turboOn() { simulation.turboOn(); }
     void turboOff() {
-        for (cars car : cars) {
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOff();
+        simulation.turboOff();
             }
-        }
-    }
 }
