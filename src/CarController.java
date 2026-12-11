@@ -1,54 +1,42 @@
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
 /*
  * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in a appropriate manner by
- * modifying the model state and the updating the view.
+ * It turns user input from the view into commands on the model.
  */
 
-public class CarController {
-    // The delay (ms) corresponds to 20 updates/second (hz)
-    private final int delay = 50;
-    // The timer is started with a listener (see below) that executes the statements
-    // each step between delays.
-    private Timer timer = new Timer(delay, new TimerListener());
+public class CarController implements UserActions {
+    private final SimulationCommands simulation;
 
-    // The frame that represents this instance View of the MVC pattern
-    CarView frame;
-
-    Simulation simulation;
-    CarFactory factory;
-
-    public void startTimer() {
-        this.timer.start();
+    public CarController(SimulationCommands simulation) {
+        this.simulation = simulation;
     }
 
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images.
-     */
-    private class TimerListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            simulation.step();
-        }
+    @Override
+    public void onGas(int amount) { simulation.gas(amount / 100.0); }
 
-    }
+    @Override
+    public void onBrake(int amount) { simulation.brake(amount / 100.0); }
 
-    void addCar() {
-        int n = simulation.getCars().size();
-        simulation.addCar(factory.createRandomCar(50 + n * 70, 50));
-    }
+    @Override
+    public void onTurnLeft() { simulation.turnLeft(); }
 
-    void gas(int amount) { simulation.gas(amount / 100.0); }
-    void brake(int amount) { simulation.brake(amount / 100.0); }
-    void turnRight() { simulation.turnRight(); }
-    void turnLeft() { simulation.turnLeft(); }
-    void startEngine() { simulation.startEngine(); }
-    void stopEngine() { simulation.stopEngine(); }
-    void turboOn() { simulation.turboOn(); }
-    void turboOff() {
-        simulation.turboOff();
-            }
-    void removeCar() { simulation.removeCar(); }
+    @Override
+    public void onTurnRight() { simulation.turnRight(); }
+
+    @Override
+    public void onStartAll() { simulation.startEngine(); }
+
+    @Override
+    public void onStopAll() { simulation.stopEngine(); }
+
+    @Override
+    public void onTurboOn() { simulation.turboOn(); }
+
+    @Override
+    public void onTurboOff() { simulation.turboOff(); }
+
+    @Override
+    public void onAddCar() { simulation.addCar(); }
+
+    @Override
+    public void onRemoveCar() { simulation.removeCar(); }
 }

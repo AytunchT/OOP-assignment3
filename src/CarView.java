@@ -16,10 +16,10 @@ public class CarView extends JFrame {
     public static final int X = 800;
     public static final int Y = 800;
 
-    // The controller member
-    CarController carC;
+    // What the view tells about user input
+    private final UserActions actions;
 
-    DrawPanel drawPanel = new DrawPanel(X, Y-240);
+    private final DrawPanel drawPanel;
 
     JPanel controlPanel = new JPanel();
 
@@ -42,8 +42,9 @@ public class CarView extends JFrame {
     JButton stopButton = new JButton("Stop all cars");
 
     // Constructor
-    public CarView(String framename, CarController cc) {
-        this.carC = cc;
+    public CarView(String framename, UserActions actions, DrawPanel drawPanel) {
+        this.actions = actions;
+        this.drawPanel = drawPanel;
         initComponents(framename);
     }
 
@@ -101,43 +102,43 @@ public class CarView extends JFrame {
         // This actionListener is for the gas button only
         // TODO: Create more for each component as necessary
         gasButton.addActionListener(e -> {
-            carC.gas(gasAmount);
+            actions.onGas(gasAmount);
         });
 
         brakeButton.addActionListener(e -> {
-            carC.brake(gasAmount);
+            actions.onBrake(gasAmount);
         });
 
         rightButton.addActionListener(e -> {
-            carC.turnRight();
+            actions.onTurnRight();
         });
 
         leftButton.addActionListener(e -> {
-            carC.turnLeft();
+            actions.onTurnLeft();
         });
 
         startButton.addActionListener(e -> {
-            carC.startEngine();
+            actions.onStartAll();
         });
 
         stopButton.addActionListener(e -> {
-            carC.stopEngine();
+            actions.onStopAll();
         });
 
         turboOnButton.addActionListener(e -> {
-            carC.turboOn();
+            actions.onTurboOn();
         });
 
         turboOffButton.addActionListener(e -> {
-            carC.turboOff();
+            actions.onTurboOff();
         });
 
         addCarButton.addActionListener(e -> {
-            carC.addCar();
+            actions.onAddCar();
         });
 
         removeCarButton.addActionListener(e -> {
-            carC.removeCar();
+            actions.onRemoveCar();
         });
         // Make the panel layout more compact
         this.pack();
